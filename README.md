@@ -22,12 +22,11 @@ interfaces.
 Download the Debian package and run the following command:
 
 ```bash
-sudo dpkg -i initramfs-wifi_1.2_all.deb || sudo apt-get -f install
+apt-get install ./initramfs-wifi_1.2_all.deb
 ```
 
 Commands in this guide that change the network configuration or rebuild the
-initramfs require root privileges. Run them from a root shell or use `sudo` as
-shown where appropriate.
+initramfs require root privileges and must be run from a root shell.
 
 ## Wi-Fi Configuration
 
@@ -78,14 +77,14 @@ On a NetworkManager-based desktop, stop NetworkManager and the system
 `wpa_supplicant` service, then unblock wireless devices to prevent conflicts:
 
 ```bash
-sudo systemctl stop wpa_supplicant.service NetworkManager.service
-sudo rfkill unblock wlan
+systemctl stop wpa_supplicant.service NetworkManager.service
+rfkill unblock wlan
 ```
 
 Now test the connection:
 
 ```bash
-sudo wpa_supplicant -c /etc/initramfs-wifi/wpa_supplicant.conf -i wlan0
+wpa_supplicant -c /etc/initramfs-wifi/wpa_supplicant.conf -i wlan0
 ```
 
 You can also pass the configuration through standard input. The following
@@ -93,7 +92,7 @@ example shows what a typical `wpa_supplicant` configuration looks like. In most
 cases, specifying the `ssid` and `psk` is sufficient:
 
 ```bash
-cat << CONF | sudo wpa_supplicant -c /dev/stdin -i wlan0
+cat << CONF | wpa_supplicant -c /dev/stdin -i wlan0
 ctrl_interface=/run/wpa_supplicant
 #ap_scan=0
 #country=
@@ -124,7 +123,7 @@ Press `CTRL-C` to terminate `wpa_supplicant`, then restart the services that
 were stopped for the test:
 
 ```bash
-sudo systemctl start wpa_supplicant.service NetworkManager.service
+systemctl start wpa_supplicant.service NetworkManager.service
 ```
 
 ## IP Configuration
@@ -157,7 +156,7 @@ Wi-Fi network as described above. Then run the following command in another
 terminal:
 
 ```bash
-sudo /usr/lib/klibc/bin/ipconfig :::::wlan0:dhcp
+/usr/lib/klibc/bin/ipconfig :::::wlan0:dhcp
 ```
 
 The output should look similar to this:
@@ -288,7 +287,7 @@ ip=:::::wlan0:dhcp initramfs-wifi=yes wpa_supplicant.interface=wlan0
 After changing `/etc/default/grub`, update the GRUB configuration:
 
 ```bash
-sudo update-grub
+update-grub
 ```
 
 ## Additional Kernel Command-Line Parameters
@@ -324,7 +323,7 @@ After configuring and testing the connection, rebuild all existing initramfs
 images:
 
 ```bash
-sudo update-initramfs -v -u -k all
+update-initramfs -v -u -k all
 ```
 
 The `-v` option enables verbose output so that you can see which files and
