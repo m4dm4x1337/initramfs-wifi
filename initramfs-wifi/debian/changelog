@@ -1,3 +1,9 @@
+initramfs-wifi (1.3) experimental; urgency=medium
+
+  * Copy firmware directories matched by kernel module firmware patterns.
+
+ -- m4dm4x1337 <madmax@example.invalid>  Tue, 01 Dec 2026 18:30:00 +0100
+
 initramfs-wifi (1.2) experimental; urgency=medium
 
   * Avoid rebuilding the initramfs a second time when the package is purged.

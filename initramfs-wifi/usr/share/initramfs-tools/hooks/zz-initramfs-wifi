@@ -77,8 +77,13 @@ copy_firmware_file() { # $1 = source path
   fi
 
   [ -d "${target%/*}" ] || mkdir -p "${target%/*}"
-  rm -f "$target"
-  cp -p "$source" "$target"
+  if [ -d "$source" ]; then
+    [ -d "$target" ] || mkdir -p "$target"
+    cp -a "$source"/. "$target"/
+  else
+    rm -f "$target"
+    cp -p "$source" "$target"
+  fi
 }
 
 copy_module_firmware() { # $1 = module name
@@ -94,8 +99,9 @@ copy_module_firmware() { # $1 = module name
         "/lib/firmware"; do
         for filename in "$path"/$pattern"$suffix"; do
           if [ -e "$filename" ]; then
-            copy_firmware_file "$filename"
-            found=1
+            if copy_firmware_file "$filename"; then
+              found=1
+            fi
           fi
         done
       done
